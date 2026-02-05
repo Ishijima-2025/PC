@@ -1,0 +1,92 @@
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {
+    inlineMath: [ ['$','$'], ['\\(','\\)'] ],
+    processEscapes: true
+  },
+  TeX: {
+    extensions: ["mhchem.js"]
+  },
+  CommonHTML: {
+    matchFontHeight: false
+  }
+});
+</script>
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML">
+</script>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let's note</title>
+<link href="090413.css" rel="stylesheet" type="text/css" />
+<style type="text/css">
+.style7 {color: #000000; }
+</style>
+</head>
+
+<body>
+<p class="X-Large-RED"><strong>レッツノート不具合-03</strong></p>
+<p>&nbsp;</p>
+<p class="Large-Red"><span class="Large-Red">2022_03_07</span></p>
+<p>とりあえず，60％，で維持することができるようになりましたが，液晶カバーを閉じた状態でのバッテリ消費をできるだけ抑えるために，いろいろとネットを検索してみました．</p>
+<p>とにもかくにも，何かがカバーを閉じた状態でも動いている，ことになります．</p>
+<p><a href="https://at.sachi-web.com/blog-entry-1644.html" target="_blank">ハイバネーションを無効にする </a></p>
+<p><a href="http://orange.zero.jp/cn927.oak/01_030.htm" target="_blank">モダンスタンバイ PC でスリープ時のネットワーク接続を無効にする </a></p>
+<p><a href="https://elecho.hatenablog.com/entry/windows10-modernstandby" target="_blank"> WIndows10のモダンスタンバイ (Modern Standby) まとめ</a></p>
+<p>などを参考にしました．</p>
+<p>SSDへの書き込み量の減少（これはバッテリ問題というよりSSDの延命かも），スタンバイ状態でネットを利用しない</p>
+<p>ということで込み込みで設定してみました．</p>
+<p>さらに，電源管理を，パナ専用から，汎用に．．</p>
+<p>すると，</p>
+<p>　<strong><span class="Red">約９０％を維持</span></strong></p>
+<p>することが可能となりました．これでやっと普通のPCとして使えそうです．</p>
+<p><img src="2022_03_22.png" width="1007" height="466" alt=""/></p>
+<p>この図のように，朝7時に充電を開始して，8時ぐらいに電源ケーブルを外し，液晶カバーを閉じた状態で放置しました．</p>
+<p>19時時点（図では18時までしか表示されていませんが）で94％という高い値を維持しています．</p>
+<p>しかし，他のPC（Surface, MacbookProなど）に比べて，起動がとても遅く（休止状態からなのからと思いますが）ちょっとイライラします．</p>
+<p>19時時点で測定してみると，認証まで，<span class="Large-Blue">28秒</span>，かかりました．</p>
+<p>&nbsp;</p>
+<p>この件をパナに問い合わせてみました．問い合わせ内容は，</p>
+<p>　現状の確認，正常に稼働しているものなのか，何か異常がないものか</p>
+<p>です，その後いくつか要望があり，Windowsの更新状況，ログの期間，などを伝えました．</p>
+<p>でしたが，<span class="Large-Blue">3/15</span>に返事があり，</p>
+<p class="Blue">「再度カバーを開けたときの起動時間は休止状態からの復帰と同じレベル」のご申告からも、 今回、モダンスタンバイ中に「休止状態」に遷移する条件のひとつであるバッテリー残量減少値を 小さな値に変更された結果、消費電力の低い「休止状態」への遷移が早くなり、結果として 残量の減りが抑えられたと推測されます。 <br />
+したがいまして、効果的だったと推測される設定変更は、以下のどちらかかと存じます。 <br />
+（１）https://elecho.hatenablog.com/entry/windows10-modernstandbyをご参考時に、「StandbyBudgetPercent」を5(%)に変更された。 <br />
+（２）「コントロールパネル &gt; システムとセキュリティ &gt; 電源オプション」の設定を「パナソニックに電源管理」から「バランス」に変更された。<br />
+　　　※システムログより、2022/2/21時点の電源プランは「パナソニックの電源管理」となっておりましたが、2022/3/8時点では「バランス」となっておりました。<br />
+　　　※上記電源オプションの変更でも、StandbyBudgetPercentは5(%)に変更されます。</p>
+<p>という内容であり．．．．私の設定の確認のみでした．</p>
+<p>疑問点は，</p>
+<p class="Red"><strong>　なぜ，パナの初期設定でこんなに電源消費（モダンスタンバイ）が激しいのか（液晶カバーを閉じた状態で，他メーカーは消費が少ないのに）</strong></p>
+<p>に関しての返答はありませんでした．</p>
+<p class="Red"><strong>　このような設定が（わざわざ<span class="Blue">「パナソニックの電源管理」</span>など設定しているのだから）どのようなポリシーなのか</strong></p>
+<p class="Red"><strong>　本当に故障ではないのか（そもそも購入して1週間ほどで動かなくなるという失態を起こしているのに）</strong></p>
+<p>を知りたかったので返事のメールを送りましたが，<strong><span class="Blue">残念ながら，3/22，時点では何も返事がありません．</span></strong></p>
+<p>&nbsp;</p>
+<p class="Large-Red">総括</p>
+<p>今までの総括をしてみると，</p>
+<p>　<strong><span class="Red">休止状態に移行するタイミングを早めることにより，バッテリ消費を抑えることができた．</span></strong></p>
+<p class="Red"><strong>　反面，起動までに時間がかかる（約30秒，昔のHDD時代のPCを考えれば十分速いですが．．．）</strong></p>
+<p>ということになりました．</p>
+<p>　<strong><span class="Blue">パナは高いがビジネス品としては信頼ができる</span></strong></p>
+<p>という評価は残念ながらなくなりました．</p>
+<p>　Macの製品としての完成度の高さ，バッテリ消費の低さ</p>
+<p>　Microsoftの手頃感，完成度の高さ（キーボードがペコペコですが）</p>
+<p>　他メーカー製品の手ごろさ</p>
+<p>とは違う次元のレッツノートと思っていたのに．．．もう選ばないかな．．．</p>
+<p>今回の問題が今回の製品のみの事象であることを望みます．</p>
+<p>日本製品の品質の低下，など大げさになりませんように．．</p>
+<p>　</p>
+<p>まだ<strong><span class="Red">未解決</span></strong>．．．</p>
+<p>&nbsp;</p>
+<p class="Large-Red">&nbsp;</p>
+<p><span class="style7"><a href="lets note-02.html"><img src="L-arrow.png" alt="l" width="57" height="34" /></a><a href="index.html"> <img src="TOP.png" alt="t" width="57" height="34" /></a></span><a href="lets note-04.html"><img src="R-arrow.png" alt="r" width="57" height="34" /></a></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</body>
+</html>

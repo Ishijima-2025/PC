@@ -1,0 +1,79 @@
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  tex2jax: {
+    inlineMath: [ ['$','$'], ['\\(','\\)'] ],
+    processEscapes: true
+  },
+  TeX: {
+    extensions: ["mhchem.js"]
+  },
+  CommonHTML: {
+    matchFontHeight: false
+  }
+});
+</script>
+<script type="text/javascript" async
+  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_CHTML">
+</script>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Let's note</title>
+<link href="090413.css" rel="stylesheet" type="text/css" />
+<style type="text/css">
+.style7 {color: #000000; }
+</style>
+</head>
+
+<body>
+<p class="X-Large-RED"><strong>レッツノート不具合-02</strong></p>
+<p>&nbsp;</p>
+<p class="Large-Red">2022_02_21</p>
+<p>レッツノートが復帰してから使っていますが，やはりスタンバイ（スリープ）時のバッテリ消費が大きい．</p>
+<p>下の図は，windows11のバッテリモニターですが，</p>
+<p><img src="lets note-01.png" width="661" height="642" alt=""/></p>
+<p>　13:00-22:00　：普段利用しているアプリを開いたままの状態でスタンバイ<br>
+　01:00-07:00　：休止状態<br>
+　08:00-13:00　：可能な限りアプリを閉じた状態でのスタンバイ</p>
+<p>と順調にスタンバイ状態でバッテリを消費しています．</p>
+<p>パナに問い合わせてみると，</p>
+<p class="Blue">【検証結果】 ご提供いただきましたシステムログを確認いたしましたが、バッテリーパックの 故障を示す記録はございませんでした。 <br>
+CF-FV1VSCCPはモダンスタンバイ機種ですので、石島様からご提供いただいた battery-report.htmlに記録されたモダンスタンバイ中の放電量に差が見られるように、 <br>
+スリープ中のメールの送受信やWindows Update処理などの実行状況によって、 消費電力は増減いたします。</p>
+<p>ということで，「モダンスタンバイ」という機能のため，バッテリ消費が激しい，とのこと．．． 本末転倒，のような気がする．．．</p>
+<p>職場にある他の機種，MacbookPro(M1)，SurfaceLaptop3，SurfacePro8を見ていてもこれほどまでのスタンバイ状態でのバッテリ消費は激しくない．</p>
+<p>とにかく，バッテリ消費を抑えるためにも，ネットワークの接続をスタンバイ状態においては切断したい．</p>
+<p>ネットを見ると，<br>
+　<span class="Blue">windows10には，スリープの際にネットワークを切断する</span><br>
+ということができるらしいのですが，windows11では見つけることができない．</p>
+<p>&nbsp;</p>
+<p><span class="Large-Red">2022_03_04</span></p>
+<p>再度，バッテリ消費をテストしてみました．</p>
+<p><img src="lets note-02.png" width="985" height="354" alt=""/></p>
+<p>こんかいは，<br>
+  <span class="Red">　可能な限りアプリを終了させた状態<br>
+　バッテリ設定は可能な限り初期設定 </span><br>
+で放置した（液晶カバーを閉じた）状態でテスト（1回目は午前中，2回目は夜から朝）しましたが，明らかに，<br>
+　<strong><span class="Red">60％程度まで減少 　その後停止 </span></strong><br>
+が起こります． </p>
+<p>そこで，Powerconfigでテストしてみると，<br>
+　PCI Express (\_SB.PC00.PEG0) <br>
+なるものが消費しているようです． 私にはこれがどのようなものなのかわかりません．．．</p>
+<p><img src="lets note-03.png" width="834" height="723" alt=""/></p>
+<p>&nbsp;</p>
+<p>再度，パナに質問してみると，</p>
+<p class="Blue">「PCI Express (\_SB.PC00.PEG0)」は、「NVM Expressコントローラー」と 「SSD」が接続される「PCI Expressルートポート」になります。 <br>
+ご申告内容から、モダンスタンバイ中のSSDアクセス(Windows Updateなど)により アクティブ状態になっていたと推測されます。</p>
+<p>とのこと．．．</p>
+<p>何かが．．．アクセスしていてバッテリ消費につながるようです．</p>
+<p>まだ<strong><span class="Red">未解決</span></strong>．．．</p>
+<p>&nbsp;</p>
+<p class="Large-Red">&nbsp;</p>
+<p><span class="style7"><a href="lets note-01.html"><img src="L-arrow.png" alt="l" width="57" height="34" /></a><a href="index.html"> <img src="TOP.png" alt="t" width="57" height="34" /></a></span><a href="lets note-03.html"><img src="R-arrow.png" alt="r" width="57" height="34" /></a></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</body>
+</html>

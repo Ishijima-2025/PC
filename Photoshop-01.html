@@ -1,0 +1,321 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Photoshop-01</title>
+<link href="090413.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+<p class="X-Large-RED"><strong>Photoshopにおける，レイヤーのブレンドモードについて</strong></p>
+<p>さて，Photoshopにおいて，レイヤーはとても重要な役割を示しますが，その中でも<span class="Large-Bold-RED">ブレンドモード（描画モード）</span>はとても便利な機能です．<br />
+しかし，中身はほとんど把握しておらず，いろいろ試してみて，その中で良さそうなものを使っているのが現状です．<br />
+数式として，ちゃんと理解したいと思い，いろいろサイトを探してみましたが，とてもわかりやすく書いてあるサイトがあったので，参考にさせていただきました，ありがとうございます．<br />
+詳しくは，<a href="http://ofo.jp/osakana/cgtips/blendmode.phtml#darken" target="_blank">こちらのサイト</a>，<a href="http://www.bea.hi-ho.ne.jp/gaku-iwa/color/conjn.html" target="_blank">こちらのサイト</a>，<a href="http://littlewing0416.web.fc2.com/making/cg-layermode.html" target="_blank">こちらのサイト</a>，<a href="http://www.cg-ya.net/2dcg/aboutimage/composite-is-math/" target="_blank">こちらのサイト</a>，をご覧ください．</p>
+<p>基本的には，描画モードでは，各色の明度(Brightness)を利用しています．<br />
+ご存じのように，32ビットの色では，RGBの三原色を，8ビットずつ階調を規定します，つまり０～２５５段階までです．</p>
+<p>RGBすべてが0だと黒，すべてが２５５だと白，となります．<br />
+</p>
+<table width="200" border="1">
+  <tr>
+    <td>色</td>
+    <td>R</td>
+    <td>G</td>
+    <td>B</td>
+  </tr>
+  <tr>
+    <td>白</td>
+    <td>255</td>
+    <td>255</td>
+    <td>255</td>
+  </tr>
+  <tr>
+    <td>黒</td>
+    <td>0</td>
+    <td>0</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>赤</td>
+    <td>255</td>
+    <td>0</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>緑</td>
+    <td>0</td>
+    <td>255</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>青</td>
+    <td>0</td>
+    <td>0</td>
+    <td>255</td>
+  </tr>
+  <tr>
+    <td>黄</td>
+    <td>255</td>
+    <td>255</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>シアン</td>
+    <td>0</td>
+    <td>255</td>
+    <td>255</td>
+  </tr>
+  <tr>
+    <td>マゼンタ</td>
+    <td>255</td>
+    <td>0</td>
+    <td>255</td>
+  </tr>
+</table>
+<p>この中で，<span class="Large-Bold-RED">明度</span>，とは，<br />
+　<span class="Large-Bold-RED">RGBの中で最大の値</span><br />
+と非常に簡単な定義です．</p>
+<p>では，次からPhotoshopのブレンドモードについて考えていきましょう．<br />
+</p>
+<p><img src="Photoshop-01.jpg" width="200" height="100" /></p>
+<p>これは，緑っぽいレイヤーの上に，赤っぽいレイヤーを重ね合わせたもので，中央部がオーバーラップしています．<br />
+各色のRGBの値は，</p>
+<table width="291" border="1">
+  <tr>
+    <td width="72">色</td>
+    <td width="60">R</td>
+    <td width="60">G</td>
+    <td width="58">B</td>
+  </tr>
+  <tr>
+    <td>緑っぽい</td>
+    <td>25/Rt</td>
+    <td>220/Gt</td>
+    <td>140/Bt</td>
+  </tr>
+  <tr>
+    <td>赤っぽい</td>
+    <td>244/Rb</td>
+    <td>24/Gb</td>
+    <td>24/Bb</td>
+  </tr>
+</table>
+<p>で，上記の記号を使うことにします．<br />
+また，オーバーラップの部分を，Ro, Go. Boと名前をつけます．</p>
+<p>&nbsp;</p>
+<p class="Large-Bold-Blue">・　通常モード</p>
+<p>このモードでは，オーバーラップ部分は，常に上のレイヤーとなりますので，<br />
+　Ro = Rt = 25<br />
+　Go = Gt = 220<br />
+　Bo = Bt = 140<br />
+となり，</p>
+<p><img src="Photoshop-01.jpg" width="200" height="100" /></p>
+<p>と赤の色となります．</p>
+<p class="Large-Bold-Blue">・　ティザ合成</p>
+<p class="Large-Bold-Blue">・　比較（暗）</p>
+<p>このモードではレイヤー間で低い値を採用することになり，<br /> 
+  　Ro = Rt = 25<br />
+　Go = Gb = 24<br />
+　Bo = Bb = 24 </p>
+<p>と黒っぽくなります．</p>
+<p><img src="Photoshop-02.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　乗算</p>
+<p>このモードでは，上下レイヤーの値を乗算して，２５５で割ります<br />
+　Ro = Rt×Rb÷255 = 25×244÷255 = 23.92 ≒　24<br />
+　Go = Gt×Gb÷255 = 24×220÷255 = 20.71 ≒　21<br />
+　Bo = Bt×Bb÷255 = 24×140÷255 = 13.18 ≒　13<br />
+となり，</p>
+<p><img src="Photoshop-03.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　焼き込みカラー</p>
+<p>このモードではちょっと複雑に，<br />
+　Overwrap = 255-(255-Bottom)*255/Top<br />
+なる計算をします，従って，<br />
+　Ro =  255-(255-244)*255/25 = 142.8 ≒　143<br />
+　Go =  255-(255-24)*255/220 = -12.75 ≒　0<br />
+　Bo =  255-(255-24)*255/140 = -165.75 ≒　0<br />
+です．ここで注意すべき点は，<br />
+　Topが0，もしくは，結果がマイナスの場合は，０，となります．</p>
+<p><img src="Photoshop-04.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　焼き込み（リニア）</p>
+<p>このモードは，<br />
+　二枚のレイヤーの各RGBの和が，<br />
+　　255以下：0<br />
+　　255以上：二枚の値の和-255<br />
+です．</p>
+<p><img src="Photoshop-12.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　カラー比較（暗）</p>
+<p>このモードは，<br />
+　二つのレイヤーのRGBの和を比較して，<span class="Red">低い</span>方の値を示す<br />
+です．<br />
+　25+220+140＝385 &gt; 244+24+24=292<br />
+なので，赤っぽい色が採用されます．</p>
+<p><img src="Photoshop-13.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　比較（明）</p>
+<p>このモードではレイヤー間で高い値を採用することになり，<br />
+　Ro = Rb = 244<br />
+　Go = Gt = 220<br />
+　Bo = Bt = 140<br />
+となり，</p>
+<p><img src="Photoshop-05.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　スクリーン</p>
+<p>このモードではちょっと複雑に，<br />
+　Overwrap = Bottom+Top-Bottom*Top/255<br />
+  なる計算をします，従って，<br />
+  　Ro =  244+25-244*25/255 = 245.08 ≒　245<br />
+  　Go =  24+220-24*220/255 = 223.29 ≒　223<br />
+　Bo =  24+140-24*140/255 = 150.82 ≒　151<br />
+となり，</p>
+<p><img src="Photoshop-06.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　覆い焼きカラー</p>
+<p>このモードではちょっと複雑に，<br />
+　Overwrap = Bottom*255/(255-Top)<br />
+なる計算をします，従って，<br />
+　Ro =  244*255/(255-25) = 270.5 ≒　255<br />
+　Go =  24*255/(255-220) = 174.86 ≒　175<br />
+　Bo =  24*255/(255-140) = 53.22 ≒　53<br />
+です．ここで注意すべき点は，<br />
+　結果が255以上の場合は，２５５，となります．</p>
+<p><img src="Photoshop-07.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　覆い焼き（リニア）-加算</p>
+<p>実はこれが一番簡単，<br />
+　各色を単純加算，255以上は255<br />
+これだけです．<br />
+　R：25+244=269 -&gt; 255<br />
+　G：220+24=244<br />
+　B：140+24=164<br />
+です．</p>
+<p><img src="Photoshop-14.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　カラー比較（明）</p>
+<p>このモードは，<br />
+　二つのレイヤーのRGBの和を比較して，<span class="Red">高い</span>方の値を示す<br />
+です．<br />
+　25+220+140＝385 &gt; 244+24+24=292<br />
+なので，赤っぽい色が採用されます．</p>
+<p class="Large-Bold-Blue">・　オーバーレイ</p>
+<p>この場合では，下の色の値で条件が変わり，<br />
+　Bottom &lt; 128 の場合<br />
+　　Bottom*Top*2/255<br />
+　Bottom &gt;= 128 の場合<br />
+　　2*(Bottom+Top-Bottom*Top/255)-255<br />
+となります，従って，<br />
+　Ro =  2*(244+25-244*25/255)/255-255 = 235.16 ≒　235<br />
+　Go =   24*220*2/255 = 41.41 ≒　41<br />
+　Bo =  24*140*2/255 = 26.35 ≒　26<br />
+となり，</p>
+<p><img src="Photoshop-08.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　ソフトライト</p>
+<p>上記参考サイトの計算ではちょっと値が違うので保留にします</p>
+<p class="Large-Bold-Blue">・　ハードライト</p>
+<p>この場合では，下の色の値で条件が変わり，<br />
+　Bottom &gt; 128 の場合<br />
+　　Bottom*Top*2/255<br />
+　Bottom &lt;= 128 の場合<br />
+　　2*(Bottom+Top-Bottom*Top/255)-255<br />
+となります，従って，<br />
+　Ro =   Bottom*Top*2/255 = 47.84 ≒　48<br />
+　Go =   2*(24+220-24*220/255)/255-255 = 191.59 ≒　192<br />
+　Bo =2*(24+140-24*140/255)/255-255 = 46.65 ≒　47<br />
+となり，</p>
+<p><img src="Photoshop-09.jpg" width="200" height="100" /></p>
+<p>となります．ちょうどオーバーレイの条件が逆転しているもののようです．<br />
+参考サイトでは，条件がオーバーレイと同じでした，また，Boがこれだけ小数点以下切り下げのようです(Photoshoでは46）．</p>
+<p class="Large-Bold-Blue">・　ビビッドライト</p>
+<p>これは結構複雑で，<br />
+　Top &lt; 128の場合<br />
+　　1.Bottom &lt; 255-2*Topの場合：0<br />
+　　2.Bottom &gt; 255-2*Topの場合：(Bottom-(255-2*Top))/(2*Top)<br />
+　Top &gt; 128の場合<br />
+　　3.Bottom &lt; 2*(255-Top)の場合：Bottom/(2*(255-Top))*255<br />
+　　4.Bottom &gt; 255-2*Topの場合：255<br />
+です．今回の場合．<br />
+　R：ケース2に相当：(244-(255-2*25))/(2*24) = 198.9 ≒ 199<br />
+　G：ケース3に相当：24/(2*(255-220))*255 = 87.43 ≒ 87<br />
+　B：ケース3に相当：24/(2*(255-140))*255 = 26.61 ≒ 27<br />
+となり，</p>
+<p><img src="Photoshop-15.jpg" width="200" height="100" /></p>
+<p>となります（Bはまた切り下げで，26となっています）　</p>
+<p class="Large-Bold-Blue">・　リニアライト</p>
+<p>これは結構複雑で，<br />
+　Top &lt; 128の場合<br />
+　　1.Bottom &lt; 255-2*Topの場合：0<br />
+　　2.Bottom &gt; 255-2*Topの場合：2*Top+Bottom-255<br />
+　Top &gt; 128の場合<br />
+　　3.Bottom &lt; 2*(255-Top)の場合：2*Top+Bottom-255<br />
+　　4.Bottom &gt; 255-2*Topの場合：255<br />
+と，ケース2，3が同じです．今回の場合．<br />
+　R：ケース2に相当：2*25+244-255 = 39<br />
+　G：ケース3に相当：2*220+24-255 = 209<br />
+　B：ケース3に相当：2*140+24-255 = 49<br />
+となり，</p>
+<p><img src="Photoshop-16.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　ピンライト</p>
+<p>これは結構複雑で，<br />
+　Top &lt; 128の場合<br />
+　　1.Bottom &lt; 255-2*Topの場合：Bottom<br />
+　　2.Bottom &gt; 255-2*Topの場合：2*Top<br />
+　Top &gt; 128の場合<br />
+　　3.Bottom &lt; 2*Top-255の場合：2*Top-255<br />
+　　4.Bottom &gt;  2*Top-255の場合：Bottom<br />
+と，ケース2，3が同じです．今回の場合．<br />
+　R：ケース2に相当：2*25 = 50<br />
+　G：ケース3に相当：2*220-255 = 185<br />
+　B：ケース3に相当：2*140-255 = 25<br />
+となり，</p>
+<p><img src="Photoshop-17.jpg" width="200" height="100" /></p>
+<p>となります（BがPhotoshopでは24でしたが．．）</p>
+<p class="Large-Bold-Blue">・　ハードミックス</p>
+<p class="Large-Bold-Blue">・　差の絶対値</p>
+<p>これは，読んで字のごとく，差分の絶対値なので，<br />
+  　Ro =｜25-244｜= 219<br />
+　Go =｜220-24｜= 196<br />
+　Bo =｜140-24｜= 116<br />
+となり，</p>
+<p><img src="Photoshop-10.jpg" width="200" height="100" /></p>
+<p>となります．</p>
+<p class="Large-Bold-Blue">・　除外</p>
+<p>このモードではちょっと複雑に，<br />
+　Overwrap = Bottom+Top-2*Bottom*Top/255<br />
+なる計算をします，従って，<br />
+　Ro =  244+25-2*244*25/255 = 221.16 ≒　221<br />
+　Go = 24+220-2*24*220/255 = 202.59 ≒　203<br />
+　Bo =  24+140-2*24*140/255 = 137.65 ≒　138<br />
+となり，</p>
+<p><img src="Photoshop-11.jpg" width="200" height="100" /></p>
+<p>となります．<br />
+ここでもGだけは切り捨てとなり，202，ですねえ．．．．</p>
+<p class="Large-Bold-Blue">・　減算</p>
+<p>このモードでは，<br />
+　Bottom-Top<br />
+と言う単純計算で，マイナスとなったら0とします<br />
+　Ro = 244-25 = 219<br />
+　Go = 24-220 = -196 -&gt; 0<br />
+　Bo = 24-140 = -116 -&gt; 0<br />
+となり，</p>
+<p>となります．</p>
+<p><img src="Photoshop-18.jpg" width="200" height="100" /></p>
+<p class="Large-Bold-Blue">・　除算</p>
+<p>このモードでは，<br />
+　Bottom/Top*255<br />
+の計算で，255以上を255とします．<br />
+　Ro = 244/25*255 = 2488.8 -&gt; 255<br />
+　Go = 24/220*255 = 27.82 ≒ 28<br />
+　Bo = 24/140*255 = 43.71 ≒ 44<br />
+となり，</p>
+<p><img src="Photoshop-19.jpg" width="200" height="100" /></p>
+<p>となります．<br />
+</p>
+<p class="Large-Bold-Blue">・　色相</p>
+<p class="Large-Bold-Blue">・　彩度</p>
+<p class="Large-Bold-Blue">・　カラー</p>
+<p class="Large-Bold-Blue">・　輝度</p>
+<p>まだいくつかわからないモードがありますので，追って追加していきます．<br />
+</p>
+<p><a href="index.html">もどる</a></p>
+<p>&nbsp;</p>
+</body>
+</html>
